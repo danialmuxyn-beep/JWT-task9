@@ -1,0 +1,245 @@
+{
+	"info": {
+		"name": "EcoHub API (Secured with JWT)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Авторизация (Authentication)",
+			"item": [
+				{
+					"name": "1. Тіркелу (Register)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@gmail.com\",\n    \"password\": \"mypassword123\"\n}"
+						},
+						"url": "http://localhost:8080/ecohub/register"
+					}
+				},
+				{
+					"name": "2. Жүйеге кіру (Login - Авто Токен)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if(jsonData.token) {",
+									"    pm.collectionVariables.set(\"token\", jsonData.token);",
+									"    console.log(\"Токен сәтті алынды және сақталды!\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@gmail.com\",\n    \"password\": \"mypassword123\"\n}"
+						},
+						"url": "http://localhost:8080/ecohub/login"
+					}
+				}
+			]
+		},
+		{
+			"name": "Бекеттер",
+			"item": [
+				{
+					"name": "Барлық бекеттер",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/ecohub/beketter"
+					}
+				},
+				{
+					"name": "Жаңа бекет қосу",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"atauy\": \"EcoStation 1\",\n    \"meken_zhay\": \"Abay st 12\",\n    \"sanaty\": \"Plastic\",\n    \"lat\": 43.238,\n    \"long\": 76.889\n}"
+						},
+						"url": "http://localhost:8080/ecohub/beketter"
+					}
+				},
+				{
+					"name": "Бекетті көру",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/ecohub/beketter/1"
+					}
+				},
+				{
+					"name": "Бекетті өзгерту",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"atauy\": \"Updated Station\",\n    \"sanaty\": \"Glass\"\n}"
+						},
+						"url": "http://localhost:8080/ecohub/beketter/1"
+					}
+				},
+				{
+					"name": "Бекетті өшіру",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:8080/ecohub/beketter/1"
+					}
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "Шағымдар",
+			"item": [
+				{
+					"name": "Шағымдар тізімі",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/ecohub/shagymdar"
+					}
+				},
+				{
+					"name": "Шағым қалдыру",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"taqyryby\": \"Qoqys kop\",\n    \"sipattamasy\": \"Park ishinde qoqys tolip ketken\",\n    \"zhiberushi\": \"Arman\"\n}"
+						},
+						"url": "http://localhost:8080/ecohub/shagymdar"
+					}
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "Іс-шаралар",
+			"item": [
+				{
+					"name": "Іс-шаралар тізімі",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/ecohub/iscaralar"
+					}
+				},
+				{
+					"name": "Шара ұйымдастыру",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"atauy\": \"Senbilik\",\n    \"sipattamasy\": \"Kokeisai tazalau\",\n    \"uagyty\": \"2024-05-10\",\n    \"ornyl\": \"Kokeisai\"\n}"
+						},
+						"url": "http://localhost:8080/ecohub/iscaralar"
+					}
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "Жаңалықтар",
+			"item": [
+				{
+					"name": "Жаңалықтар тізімі",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/ecohub/janalyqtar"
+					}
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		}
+	]
+}
