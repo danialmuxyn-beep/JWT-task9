@@ -2,19 +2,19 @@ package handlers
 
 import (
 	"net/http"
-	"ecohub/database"
-	"ecohub/models"
+	"todoapi/database"
+	"todoapi/models"
 	"github.com/gin-gonic/gin"
 )
 
-func GetPoints(c *gin.Context) {
-	var points []models.SafePoint
-	database.DB.Find(&points)
-	c.JSON(http.StatusOK, points)
+func GetTasks(c *gin.Context) {
+	var tasks []models.Task
+	database.DB.Find(&tasks)
+	c.JSON(http.StatusOK, tasks)
 }
 
-func CreatePoint(c *gin.Context) {
-	var input models.SafePoint
+func CreateTask(c *gin.Context) {
+	var input models.Task
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "error"})
 		return
@@ -23,40 +23,40 @@ func CreatePoint(c *gin.Context) {
 	c.JSON(http.StatusCreated, input)
 }
 
-func GetPoint(c *gin.Context) {
-	var point models.SafePoint
-	if err := database.DB.First(&point, c.Param("id")).Error; err != nil {
+func GetTask(c *gin.Context) {
+	var task models.Task
+	if err := database.DB.First(&task, c.Param("id")).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "error"})
 		return
 	}
-	c.JSON(http.StatusOK, point)
+	c.JSON(http.StatusOK, task)
 }
 
-func UpdatePoint(c *gin.Context) {
-	var point models.SafePoint
-	if err := database.DB.First(&point, c.Param("id")).Error; err != nil {
+func UpdateTask(c *gin.Context) {
+	var task models.Task
+	if err := database.DB.First(&task, c.Param("id")).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "error"})
 		return
 	}
-	var input models.SafePoint
+	var input models.Task
 	c.ShouldBindJSON(&input)
-	database.DB.Model(&point).Updates(input)
-	c.JSON(http.StatusOK, point)
+	database.DB.Model(&task).Updates(input)
+	c.JSON(http.StatusOK, task)
 }
 
-func DeletePoint(c *gin.Context) {
-	database.DB.Delete(&models.SafePoint{}, c.Param("id"))
+func DeleteTask(c *gin.Context) {
+	database.DB.Delete(&models.Task{}, c.Param("id"))
 	c.JSON(http.StatusOK, gin.H{"message": "deleted"})
 }
 
-func GetShagymdar(c *gin.Context) {
-	var shagymdar []models.Shagym
-	database.DB.Find(&shagymdar)
-	c.JSON(http.StatusOK, shagymdar)
+func GetCategories(c *gin.Context) {
+	var categories []models.Category
+	database.DB.Find(&categories)
+	c.JSON(http.StatusOK, categories)
 }
 
-func CreateShagym(c *gin.Context) {
-	var input models.Shagym
+func CreateCategory(c *gin.Context) {
+	var input models.Category
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "error"})
 		return
@@ -65,21 +65,21 @@ func CreateShagym(c *gin.Context) {
 	c.JSON(http.StatusCreated, input)
 }
 
-func GetIscaralar(c *gin.Context) {
-	var iscaralar []models.EcoIscara
-	database.DB.Find(&iscaralar)
-	c.JSON(http.StatusOK, iscaralar)
+func GetProjects(c *gin.Context) {
+	var projects []models.Project
+	database.DB.Find(&projects)
+	c.JSON(http.StatusOK, projects)
 }
 
-func CreateIscara(c *gin.Context) {
-	var input models.EcoIscara
+func CreateProject(c *gin.Context) {
+	var input models.Project
 	c.ShouldBindJSON(&input)
 	database.DB.Create(&input)
 	c.JSON(http.StatusCreated, input)
 }
 
-func GetNews(c *gin.Context) {
-	var news []models.Janaq
-	database.DB.Find(&news)
-	c.JSON(http.StatusOK, news)
+func GetNotes(c *gin.Context) {
+	var notes []models.Note
+	database.DB.Find(&notes)
+	c.JSON(http.StatusOK, notes)
 }

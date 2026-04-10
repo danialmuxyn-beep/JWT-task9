@@ -1,6 +1,6 @@
 {
 	"info": {
-		"name": "EcoHub API (Secured with JWT)",
+		"name": "Go-Todo-API (Secured with JWT)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"variable": [
@@ -28,7 +28,7 @@
 							"mode": "raw",
 							"raw": "{\n    \"email\": \"test@gmail.com\",\n    \"password\": \"mypassword123\"\n}"
 						},
-						"url": "http://localhost:8080/ecohub/register"
+						"url": "http://localhost:8080/todo/register"
 					}
 				},
 				{
@@ -60,24 +60,24 @@
 							"mode": "raw",
 							"raw": "{\n    \"email\": \"test@gmail.com\",\n    \"password\": \"mypassword123\"\n}"
 						},
-						"url": "http://localhost:8080/ecohub/login"
+						"url": "http://localhost:8080/todo/login"
 					}
 				}
 			]
 		},
 		{
-			"name": "Бекеттер",
+			"name": "Тапсырмалар (Tasks)",
 			"item": [
 				{
-					"name": "Барлық бекеттер",
+					"name": "Барлық тапсырмалар",
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "http://localhost:8080/ecohub/beketter"
+						"url": "http://localhost:8080/todo/tasks"
 					}
 				},
 				{
-					"name": "Жаңа бекет қосу",
+					"name": "Жаңа тапсырма қосу",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -88,21 +88,21 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"atauy\": \"EcoStation 1\",\n    \"meken_zhay\": \"Abay st 12\",\n    \"sanaty\": \"Plastic\",\n    \"lat\": 43.238,\n    \"long\": 76.889\n}"
+							"raw": "{\n    \"title\": \"Learn Go\",\n    \"description\": \"Learn Golang basics\",\n    \"due_date\": \"2024-05-15\"\n}"
 						},
-						"url": "http://localhost:8080/ecohub/beketter"
+						"url": "http://localhost:8080/todo/tasks"
 					}
 				},
 				{
-					"name": "Бекетті көру",
+					"name": "Тапсырманы көру",
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "http://localhost:8080/ecohub/beketter/1"
+						"url": "http://localhost:8080/todo/tasks/1"
 					}
 				},
 				{
-					"name": "Бекетті өзгерту",
+					"name": "Тапсырманы өзгерту",
 					"request": {
 						"method": "PUT",
 						"header": [
@@ -113,17 +113,17 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"atauy\": \"Updated Station\",\n    \"sanaty\": \"Glass\"\n}"
+							"raw": "{\n    \"title\": \"Learn Go Advanced\",\n    \"status\": \"completed\"\n}"
 						},
-						"url": "http://localhost:8080/ecohub/beketter/1"
+						"url": "http://localhost:8080/todo/tasks/1"
 					}
 				},
 				{
-					"name": "Бекетті өшіру",
+					"name": "Тапсырманы өшіру",
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "http://localhost:8080/ecohub/beketter/1"
+						"url": "http://localhost:8080/todo/tasks/1"
 					}
 				}
 			],
@@ -139,18 +139,18 @@
 			}
 		},
 		{
-			"name": "Шағымдар",
+			"name": "Санаттар (Categories)",
 			"item": [
 				{
-					"name": "Шағымдар тізімі",
+					"name": "Санаттар тізімі",
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "http://localhost:8080/ecohub/shagymdar"
+						"url": "http://localhost:8080/todo/categories"
 					}
 				},
 				{
-					"name": "Шағым қалдыру",
+					"name": "Санат қосу",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -161,9 +161,9 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"taqyryby\": \"Qoqys kop\",\n    \"sipattamasy\": \"Park ishinde qoqys tolip ketken\",\n    \"zhiberushi\": \"Arman\"\n}"
+							"raw": "{\n    \"name\": \"Work\",\n    \"description\": \"Work-related tasks\"\n}"
 						},
-						"url": "http://localhost:8080/ecohub/shagymdar"
+						"url": "http://localhost:8080/todo/categories"
 					}
 				}
 			],
@@ -179,18 +179,18 @@
 			}
 		},
 		{
-			"name": "Іс-шаралар",
+			"name": "Жобалар (Projects)",
 			"item": [
 				{
-					"name": "Іс-шаралар тізімі",
+					"name": "Жобалар тізімі",
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "http://localhost:8080/ecohub/iscaralar"
+						"url": "http://localhost:8080/todo/projects"
 					}
 				},
 				{
-					"name": "Шара ұйымдастыру",
+					"name": "Жоба бастау",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -201,9 +201,9 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"atauy\": \"Senbilik\",\n    \"sipattamasy\": \"Kokeisai tazalau\",\n    \"uagyty\": \"2024-05-10\",\n    \"ornyl\": \"Kokeisai\"\n}"
+							"raw": "{\n    \"name\": \"API Refactoring\",\n    \"description\": \"Migrate to new architecture\",\n    \"deadline\": \"2024-06-01\"\n}"
 						},
-						"url": "http://localhost:8080/ecohub/iscaralar"
+						"url": "http://localhost:8080/todo/projects"
 					}
 				}
 			],
@@ -219,14 +219,14 @@
 			}
 		},
 		{
-			"name": "Жаңалықтар",
+			"name": "Ескертпелер (Notes)",
 			"item": [
 				{
-					"name": "Жаңалықтар тізімі",
+					"name": "Ескертпелер тізімі",
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "http://localhost:8080/ecohub/janalyqtar"
+						"url": "http://localhost:8080/todo/notes"
 					}
 				}
 			],

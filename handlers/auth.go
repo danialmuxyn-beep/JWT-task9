@@ -2,9 +2,9 @@ package handlers
 
 import (
 	"net/http"
-	"ecohub/database"
-	"ecohub/models"
-	"ecohub/utils"
+	"todoapi/database"
+	"todoapi/models"
+	"todoapi/utils"
 
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"

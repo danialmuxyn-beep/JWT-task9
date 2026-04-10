@@ -2,7 +2,7 @@ package database
 
 import (
 	"log"
-	"ecohub/models"
+	"todoapi/models"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 )
@@ -10,7 +10,7 @@ import (
 var DB *gorm.DB
 
 func ConnectDB() {
-	dsn := "root:@tcp(127.0.0.1:3306)/ecohub_db?charset=utf8mb4&parseTime=True&loc=Local"
+	dsn := "root:@tcp(127.0.0.1:3306)/todo_db?charset=utf8mb4&parseTime=True&loc=Local"
 	
 	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
 
@@ -18,7 +18,7 @@ func ConnectDB() {
 		log.Fatal(err)
 	}
 
-	db.AutoMigrate(&models.SafePoint{}, &models.Shagym{}, &models.EcoIscara{}, &models.Janaq{}, &models.User{})
+	db.AutoMigrate(&models.Task{}, &models.Category{}, &models.Project{}, &models.Note{}, &models.User{})
 
 	DB = db
 }

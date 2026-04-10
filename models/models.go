@@ -2,35 +2,31 @@ package models
 
 import "gorm.io/gorm"
 
-type SafePoint struct {
+type Task struct {
 	gorm.Model
-	Name      string  `json:"atauy"`
-	Address   string  `json:"meken_zhay"`
-	Category  string  `json:"sanaty"`
-	Latitude  float64 `json:"lat"`
-	Longitude float64 `json:"long"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
+	Status      string `json:"status" gorm:"default:'pending'"`
+	DueDate     string `json:"due_date"`
 }
 
-type Shagym struct {
+type Category struct {
 	gorm.Model
-	Title       string `json:"taqyryby"`
-	Description string `json:"sipattamasy"`
-	Sender      string `json:"zhiberushi"`
-	Status      string `json:"status" gorm:"default:'qarastyryluda'"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
 }
 
-type EcoIscara struct {
+type Project struct {
 	gorm.Model
-	Title       string `json:"atauy"`
-	Description string `json:"sipattamasy"`
-	Date        string `json:"uagyty"`
-	Place       string `json:"ornyl"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	Deadline    string `json:"deadline"`
 }
 
-type Janaq struct {
+type Note struct {
 	gorm.Model
-	Title   string `json:"taqyryby"`
-	Content string `json:"mazmuni"`
+	Title   string `json:"title"`
+	Content string `json:"content"`
 }
 
 type User struct {
